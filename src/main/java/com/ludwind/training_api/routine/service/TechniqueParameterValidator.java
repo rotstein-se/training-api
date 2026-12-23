@@ -27,7 +27,8 @@ public final class TechniqueParameterValidator {
             String rawParams,
             List<SetPrescriptionSegmentRequest> segments) {
         JsonNode params = parseAndValidate(technique, rawParams);
-        if (params == null) return;
+        if (params == null)
+            return;
 
         switch (technique) {
             case DROP_SET -> {
@@ -70,8 +71,7 @@ public final class TechniqueParameterValidator {
                 if (!segments.isEmpty()
                         && (segments.getFirst().getReps() != activationReps.intValue()
                                 || segments.stream().skip(1)
-                                        .anyMatch(segment -> segment.getReps()
-                                                != miniSetReps.intValue()))) {
+                                        .anyMatch(segment -> segment.getReps() != miniSetReps.intValue()))) {
                     throw invalid(technique,
                             "reps must match activation and mini-set parameters");
                 }
@@ -99,7 +99,8 @@ public final class TechniqueParameterValidator {
             String performedParams) {
         JsonNode prescribed = parseAndValidate(technique, prescribedParams);
         JsonNode performed = parseAndValidate(technique, performedParams);
-        if (prescribed == null) return;
+        if (prescribed == null)
+            return;
         if (performed == null) {
             throw invalid(technique,
                     "performed techniqueParams are required by the routine prescription");
@@ -118,7 +119,8 @@ public final class TechniqueParameterValidator {
     }
 
     private static JsonNode parseAndValidate(SetTechnique technique, String rawParams) {
-        if (rawParams == null || rawParams.isBlank()) return null;
+        if (rawParams == null || rawParams.isBlank())
+            return null;
 
         JsonNode params;
         try {
@@ -133,9 +135,9 @@ public final class TechniqueParameterValidator {
         Set<String> fields = switch (technique) {
             case STRAIGHT_SETS, SUPERSET_ANTAGONIST, SUPERSET_SAME_MUSCLE,
                     TRI_SET, GIANT_SET, PRE_EXHAUSTION, POST_EXHAUSTION, CIRCUIT ->
-                    Set.of();
+                Set.of();
             case PYRAMID_ASCENDING, PYRAMID_DESCENDING, REVERSE_PYRAMID ->
-                    Set.of("warmups", "backoff");
+                Set.of("warmups", "backoff");
             case DROP_SET -> Set.of("drops", "dropPercent");
             case MECHANICAL_DROP_SET -> Set.of("variationNames");
             case REST_PAUSE -> Set.of("pauseSeconds", "miniSets");
@@ -249,7 +251,8 @@ public final class TechniqueParameterValidator {
             SetTechnique technique,
             boolean required) {
         JsonNode value = params.get(field);
-        if (value == null && required) throw invalid(technique, field + " is required");
+        if (value == null && required)
+            throw invalid(technique, field + " is required");
         if (value != null
                 && (!value.isIntegralNumber()
                         || value.intValue() < minimum
@@ -267,7 +270,8 @@ public final class TechniqueParameterValidator {
             SetTechnique technique,
             boolean required) {
         JsonNode value = params.get(field);
-        if (value == null && required) throw invalid(technique, field + " is required");
+        if (value == null && required)
+            throw invalid(technique, field + " is required");
         if (value != null
                 && (!value.isNumber()
                         || value.doubleValue() < minimum
@@ -280,7 +284,8 @@ public final class TechniqueParameterValidator {
     private static void booleanValue(
             JsonNode params, String field, SetTechnique technique, boolean required) {
         JsonNode value = params.get(field);
-        if (value == null && required) throw invalid(technique, field + " is required");
+        if (value == null && required)
+            throw invalid(technique, field + " is required");
         if (value != null && !value.isBoolean()) {
             throw invalid(technique, field + " must be a boolean");
         }
@@ -292,7 +297,8 @@ public final class TechniqueParameterValidator {
     private static void textChoice(
             JsonNode params, String field, SetTechnique technique, boolean required, String... options) {
         JsonNode value = params.get(field);
-        if (value == null && required) throw invalid(technique, field + " is required");
+        if (value == null && required)
+            throw invalid(technique, field + " is required");
         if (value != null && (!value.isString()
                 || Arrays.stream(options).noneMatch(option -> option.equals(value.stringValue())))) {
             throw invalid(technique, field + " must be one of " + String.join(", ", options));
@@ -307,8 +313,10 @@ public final class TechniqueParameterValidator {
             SetTechnique technique,
             boolean required) {
         JsonNode value = params.get(field);
-        if (value == null && required) throw invalid(technique, field + " is required");
-        if (value == null) return;
+        if (value == null && required)
+            throw invalid(technique, field + " is required");
+        if (value == null)
+            return;
         if (!value.isArray() || value.size() < minimumSize || value.size() > maximumSize) {
             throw invalid(technique,
                     field + " must contain between " + minimumSize + " and " + maximumSize + " names");
