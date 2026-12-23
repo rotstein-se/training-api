@@ -8,9 +8,9 @@ import com.ludwind.training_api.routine.entity.Routine;
 public interface RoutineRepository extends JpaRepository<Routine, Long> {
     java.util.List<Routine> findAllByOwnerId(Long ownerId);
     @Override
-    @EntityGraph(attributePaths = {"exercises", "exercises.segments"})
+    @EntityGraph(attributePaths = "exercises")
     java.util.Optional<Routine> findById(Long id);
-    @EntityGraph(attributePaths = {"exercises", "exercises.segments"})
+    @EntityGraph(attributePaths = "exercises")
     java.util.Optional<Routine> findByIdAndOwnerId(Long id, Long ownerId);
     boolean existsByIdAndOwnerId(Long id, Long ownerId);
 }
