@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.git
+.gradle
+.idea
+.vscode
+bin
+build
+out
