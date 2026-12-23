@@ -22,6 +22,8 @@ import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.BatchSize;
+
 @Entity
 @Getter
 @Setter
@@ -68,6 +70,7 @@ public class RoutineExercise {
     private Integer groupOrder;
 
     @OneToMany(mappedBy = "routineExercise", cascade = CascadeType.ALL, orphanRemoval = true)
+    @BatchSize(size = 50)
     @Valid
     private List<SetPrescriptionSegment> segments = new ArrayList<>();
 
